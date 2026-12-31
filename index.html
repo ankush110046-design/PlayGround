@@ -2,103 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Wild Pine — 3D Camping</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23dba45d'/%3E%3C/svg%3E">
-<title>Himalaya Weekender</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c1b2b;font-family:Georgia,'Times New Roman',serif}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-#ui{position:absolute;inset:0;pointer-events:none;color:#fff;text-shadow:0 2px 8px #14201d}
-.top{position:absolute;left:24px;top:20px;display:flex;gap:10px;align-items:flex-start}
-.brand{background:rgba(20,43,38,.74);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:10px 15px 9px;backdrop-filter:blur(10px)}
-.brand b{display:block;font-size:21px;letter-spacing:.5px}.brand span{font:11px Arial;color:#b9d4b4;text-transform:uppercase;letter-spacing:2px}
-.stats{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
-.stat{height:44px;border-radius:14px;background:rgba(20,43,38,.76);border:1px solid rgba(255,255,255,.13);display:flex;flex-direction:column;justify-content:center;align-items:center;font:11px Arial}.stat i{font-style:normal;font-size:16px}.stat em{font-style:normal;color:#ffd27a;font-size:9px}
-#quests{position:absolute;right:24px;top:20px;width:220px;border-radius:18px;background:rgba(18,40,35,.82);border:1px solid rgba(255,255,255,.14);padding:14px 15px;backdrop-filter:blur(10px)}
-#quests h3{margin:0 0 9px;font:700 10px Arial;text-transform:uppercase;letter-spacing:2px;color:#bdd2bd}.q{display:flex;gap:8px;align-items:center;margin:7px 0;font:12px Arial;color:#edf3e9}.dot{width:8px;height:8px;border:1px solid #d9c797;border-radius:50%}.q.done{color:#9ec19e}.q.done .dot{background:#9fc78f;border:0;box-shadow:0 0 7px #9fc78f}
-#prompt{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);padding:9px 14px;border-radius:20px;background:rgba(12,29,27,.85);border:1px solid rgba(255,255,255,.17);font:13px Arial;opacity:0;transition:.2s}.prompt-on{opacity:1!important}
-#message{position:absolute;left:50%;top:92px;transform:translate(-50%,-10px);font:14px Arial;background:rgba(14,35,31,.88);padding:10px 16px;border-radius:14px;opacity:0;transition:.25s}#message.show{opacity:1;transform:translate(-50%,0)}
-.controls{position:absolute;left:24px;bottom:24px;pointer-events:auto}.joystick{width:118px;height:118px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(20,43,38,.28);position:relative;touch-action:none}.knob{width:48px;height:48px;border-radius:50%;position:absolute;left:35px;top:35px;background:rgba(244,238,208,.74);border:2px solid rgba(255,255,255,.6);box-shadow:0 5px 18px rgba(0,0,0,.18)}
-.actions{position:absolute;right:24px;bottom:25px;display:flex;gap:10px;pointer-events:auto}.action{width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,255,255,.23);background:rgba(20,43,38,.78);color:white;font:700 11px Arial;text-transform:uppercase;box-shadow:0 6px 20px rgba(0,0,0,.18);touch-action:none}.action:first-child{width:82px;height:82px;background:rgba(225,181,103,.88);color:#294037}
-#timebox{position:absolute;right:24px;bottom:112px;text-align:right;font:700 12px Arial;letter-spacing:1px}.sun{color:#ffd38a;font-size:15px}
-@media(max-width:700px){.top{left:10px;top:10px}.brand{padding:8px 10px}.brand b{font-size:16px}.brand span{display:none}.stats{grid-template-columns:repeat(3,38px);gap:4px}.stat{height:38px}.stat i{font-size:13px}#quests{right:10px;top:62px;width:165px;padding:10px}.q{font-size:10px}.controls{left:12px;bottom:14px}.joystick{width:96px;height:96px}.knob{width:42px;height:42px;left:27px;top:27px}.actions{right:12px;bottom:14px}.action{width:58px;height:58px}.action:first-child{width:70px;height:70px}#timebox{right:14px;bottom:91px}.top{max-width:calc(100% - 20px)}}
-</style></head>
+<style>*{box-sizing:border-box}html,body{background:#79a7b8;width:100%;height:100%;margin:0;font-family:Inter,Arial,sans-serif;overflow:hidden}canvas{touch-action:none;width:100%;height:100%;display:block}#hud{pointer-events:none;color:#fff;text-shadow:0 2px 10px #0000008c;position:absolute;inset:0}.top{position:absolute;top:18px;left:24px}.brand{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:#12302bb8;border:1px solid #ffffff40;border-radius:17px;padding:11px 17px}.brand b{font-family:Georgia;font-size:21px;display:block}.brand span{text-transform:uppercase;letter-spacing:2px;color:#bfe0c4;font-size:9px}.stats{gap:7px;margin-top:8px;display:flex}.stat{text-align:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:#12302bb8;border:1px solid #ffffff2e;border-radius:50%;place-content:center;width:48px;height:48px;display:grid}.stat i{font-size:14px;font-style:normal}.stat em{color:#ffe2a0;font-size:9px;font-style:normal}#quests{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:#12302bbd;border:1px solid #ffffff30;border-radius:18px;width:220px;padding:14px 16px;position:absolute;top:18px;right:22px}.quests-title{text-transform:uppercase;letter-spacing:2px;color:#c9dfc8;margin-bottom:9px;font-size:9px}.q{align-items:center;gap:8px;margin:8px 0;font-size:12px;display:flex}.dot{border:1px solid #d2c4a0;border-radius:50%;width:9px;height:9px}.q.done{color:#add49e}.q.done .dot{background:#91ca83;border:0;box-shadow:0 0 8px #91ca83}#time{text-align:right;font-size:12px;font-weight:700;position:absolute;bottom:112px;right:24px}.sun{color:#ffe29a;font-size:17px}#prompt{opacity:0;background:#0c221ee0;border:1px solid #fff3;border-radius:18px;padding:10px 16px;font-size:13px;transition:all .2s;position:absolute;bottom:94px;left:50%;transform:translate(-50%)scale(.96)}#prompt.show{opacity:1;transform:translate(-50%)scale(1)}#toast{opacity:0;background:#0c221ee6;border:1px solid #ffffff2e;border-radius:14px;padding:11px 17px;font-size:13px;transition:all .25s;position:absolute;top:100px;left:50%;transform:translate(-50%,-10px)}#toast.show{opacity:1;transform:translate(-50%)}.controls{pointer-events:auto;position:absolute;bottom:18px;left:20px}.joystick{touch-action:none;background:#20443b47;border:1px solid #ffffff38;border-radius:50%;width:112px;height:112px;position:relative}.knob{background:#f4efd6c7;border:2px solid #ffffffb3;border-radius:50%;width:46px;height:46px;position:absolute;top:33px;left:33px;box-shadow:0 5px 20px #0003}.actions{pointer-events:auto;gap:9px;display:flex;position:absolute;bottom:18px;right:20px}.action{color:#fff;touch-action:none;background:#193a33d1;border:1px solid #ffffff3d;border-radius:50%;width:62px;height:62px;font-size:10px;font-weight:700}.action:first-child{color:#253e36;background:#e7ba6aeb;width:78px;height:78px;font-size:11px}#loading{color:#fff;background:#8fb0ae;place-items:center;font-family:Georgia;font-size:22px;transition:all .5s;display:grid;position:absolute;inset:0}#loading.done{opacity:0;pointer-events:none}@media (width<=700px){.top{top:8px;left:10px}.brand{padding:8px 11px}.brand b{font-size:16px}.brand span{display:none}.stat{width:40px;height:40px}#quests{width:155px;padding:9px 11px;top:8px;right:10px}.q{margin:6px 0;font-size:9px}.quests-title{font-size:8px}.controls{bottom:10px;left:10px}.joystick{width:94px;height:94px}.knob{width:40px;height:40px;top:27px;left:27px}.actions{bottom:10px;right:10px}.action{width:54px;height:54px}.action:first-child{width:66px;height:66px}#time{bottom:88px;right:12px}#prompt{bottom:82px}}</style>  <script type="module" crossorigin src="./assets/index-B_rphlYY.js"></script>
+</head>
 <body>
-<canvas id="c"></canvas>
-<div id="ui">
- <div class="top"><div class="brand"><b>Wild Pine</b><span>Three friends · One weekend</span></div><div class="stats"><div class="stat"><i>♥</i><em id="health">100%</em></div><div class="stat"><i>🍲</i><em id="hunger">80%</em></div><div class="stat"><i>⚡</i><em id="energy">90%</em></div></div></div>
- <div id="quests"><h3>Today’s little adventures</h3><div class="q" id="q-fish"><span class="dot"></span>Catch a fish</div><div class="q" id="q-cook"><span class="dot"></span>Cook dinner</div><div class="q" id="q-climb"><span class="dot"></span>Reach the viewpoint</div><div class="q" id="q-camp"><span class="dot"></span>Watch the sunset</div></div>
- <div id="timebox"><span class="sun">☀ 17:42</span><br><span id="day">Saturday · Day 1</span></div>
- <div id="prompt"></div><div id="message"></div>
+<div id="loading">A fresh mountain morning…</div>
+<div id="hud">
+ <div class="top"><div class="brand"><b>Wild Pine</b><span>Three friends · One weekend</span></div><div class="stats"><div class="stat"><i>♥</i><em id="health">100</em></div><div class="stat"><i>🍲</i><em id="hunger">80</em></div><div class="stat"><i>⚡</i><em id="energy">90</em></div></div></div>
+ <div id="quests"><div class="quests-title">Today’s little adventures</div><div class="q" id="q-fish"><span class="dot"></span>Catch a fish</div><div class="q" id="q-cook"><span class="dot"></span>Cook dinner</div><div class="q" id="q-climb"><span class="dot"></span>Reach viewpoint</div><div class="q" id="q-camp"><span class="dot"></span>Watch sunset</div></div>
+ <div id="time"><span class="sun">☀ 17:42</span><br>Saturday · Day 1</div><div id="prompt"></div><div id="toast"></div>
  <div class="controls"><div class="joystick" id="joy"><div class="knob" id="knob"></div></div></div>
- <div class="actions"><button class="action" id="act">Interact</button><button class="action" id="run">Run</button></div>
+ <div class="actions"><button class="action" id="act">INTERACT</button><button class="action" id="run">RUN</button></div>
 </div>
-<script>
-const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,DPR;
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}resize();addEventListener('resize',resize);
-const world={w:1800,h:1250};let cam={x:0,y:0};
-let player={x:900,y:760,r:14,dir:0,run:false,anim:0,fish:false};
-const friends=[{x:840,y:790,c:'#e3b35f',n:'Maya',d:2},{x:970,y:805,c:'#77a9ae',n:'Arin',d:-2}];
-let keys={},tasks={fish:false,cook:false,climb:false,camp:false};let fishCount=0;let particles=[];
-const spots={camp:{x:870,y:690,r:70,name:'campfire'},river:{x:1250,y:500,r:75,name:'fishing spot'},summit:{x:500,y:290,r:70,name:'viewpoint'},cook:{x:930,y:625,r:55,name:'camp kitchen'}};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventEvent?.();});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function msg(t){const m=document.getElementById('message');m.textContent=t;m.classList.add('show');clearTimeout(msg.t);msg.t=setTimeout(()=>m.classList.remove('show'),2200)}
-function interact(){
- const nearest=nearSpot(); if(!nearest)return;
- if(nearest==='river'){tasks.fish=true;fishCount++;done('q-fish');msg('A rainbow trout! Maya cheers from the bank.');for(let i=0;i<18;i++)particles.push({x:1245+(Math.random()-0.5)*80,y:515+(Math.random()-.5)*30,vx:(Math.random()-.5)*1.5,vy:-Math.random()*2,life:50,c:'#ffd39b'})}
- if(nearest==='cook'){if(tasks.fish){tasks.cook=true;done('q-cook');msg('Dinner is on: trout, herbs & mountain tea.');document.getElementById('hunger').textContent='100%'}else msg('You need to catch a fish first!')}
- if(nearest==='summit'){tasks.climb=true;done('q-climb');msg('Golden valley, endless sky… worth every step.')}
- if(nearest==='camp'){tasks.camp=true;done('q-camp');msg('The sun slips behind the peaks. Campfire stories begin.')}
-}
-document.getElementById('act').onclick=interact;
-function done(id){document.getElementById(id).classList.add('done')}
-function nearSpot(){let best=null,dn=999;for(const k in spots){let s=spots[k],d=Math.hypot(player.x-s.x,player.y-s.y);if(d<s.r&&d<dn){dn=d;best=k}}return best}
-// touch joystick
-const joy=document.getElementById('joy'),knob=document.getElementById('knob');let stick={x:0,y:0};let active=false;
-function moveStick(e){let r=joy.getBoundingRect?.()||joy.getBoundingClientRect(),p=e.touches?e.touches[0]:e,x=p.clientX-r.left-r.width/2,y=p.clientY-r.top-r.height/2,l=Math.hypot(x,y),m=r.width*.34;if(l>m){x=x/l*m;y=y/l*m}knob.style.transform=`translate(${x}px,${y}px)`;stick.x=x/m;stick.y=y/m}
-joy.addEventListener('pointerdown',e=>{active=true;joy.setPointerCapture(e.pointerId);moveStick(e)});joy.addEventListener('pointermove',e=>{if(active)moveStick(e)});joy.addEventListener('pointerup',()=>{active=false;stick.x=stick.y=0;knob.style.transform=''});
-document.getElementById('run').addEventListener('pointerdown',()=>player.run=true);document.getElementById('run').addEventListener('pointerup',()=>player.run=false);
-function terrainPath(){}
-function worldToScreen(x,y){return{x:x-cam.x,y:y-cam.y}}
-function isoRock(x,y,s=1){let p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);ctx.fillStyle='#8c8c72';ctx.beginPath();ctx.moveTo(-18,-8);ctx.lineTo(-10,-19);ctx.lineTo(12,-17);ctx.lineTo(21,-5);ctx.lineTo(14,8);ctx.lineTo(-12,9);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,220,.18)';ctx.beginPath();ctx.moveTo(-10,-19);ctx.lineTo(12,-17);ctx.lineTo(4,-10);ctx.lineTo(-14,-9);ctx.fill();ctx.restore()}
-function tree(x,y,s=1){let p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.scale(s,s);ctx.fillStyle='#4d4434';ctx.fillRect(-4,-18,8,18);ctx.fillStyle='#263e2d';ctx.beginPath();ctx.moveTo(0,-62);ctx.lineTo(-25,-20);ctx.lineTo(25,-20);ctx.closePath();ctx.fill();ctx.fillStyle='#38533a';ctx.beginPath();ctx.moveTo(0,-48);ctx.lineTo(-30,-8);ctx.lineTo(30,-8);ctx.closePath();ctx.fill();ctx.restore()}
-function drawBackground(){
- // sky gradient in world-independent screen
- let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7698a3');g.addColorStop(.44,'#e8ad73');g.addColorStop(.55,'#7d9a79');g.addColorStop(1,'#50684e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // sun
- ctx.fillStyle='#ffe1a0';ctx.beginPath();ctx.arc(W*.68-cam.x*.03,H*.24-cam.y*.02,48,0,7);ctx.fill();ctx.fillStyle='rgba(255,218,150,.2)';ctx.beginPath();ctx.arc(W*.68-cam.x*.03,H*.24-cam.y*.02,74,0,7);ctx.fill();
- // distant mountains
- ctx.fillStyle='#72808a';ctx.beginPath();ctx.moveTo(0,H*.48);for(let i=0;i<=10;i++){let x=i*W/10-cam.x*.08% (W/10);let y=H*.38+(i%3)*24-Math.sin(i)*15;ctx.lineTo(x,y)}ctx.lineTo(W,H*.62);ctx.lineTo(0,H*.62);ctx.fill();
- ctx.fillStyle='#566b69';ctx.beginPath();ctx.moveTo(0,H*.53);for(let i=0;i<=12;i++){let x=i*W/12-cam.x*.12%(W/12);ctx.lineTo(x,H*.40+(i%4)*17)}ctx.lineTo(W,H*.66);ctx.lineTo(0,H*.66);ctx.fill();
- // world ground
- ctx.save();ctx.translate(-cam.x,-cam.y);ctx.fillStyle='#78915d';ctx.fillRect(0,0,world.w,world.h);ctx.fillStyle='#819b64';for(let i=0;i<130;i++){let x=(i*137)%world.w,y=(i*83)%world.h,r=25+(i%5)*12;ctx.beginPath();ctx.ellipse(x,y,r,r*.6,i,0,7);ctx.fill()} 
- // river
- ctx.fillStyle='#668a78';ctx.beginPath();ctx.moveTo(world.w,390);ctx.bezierCurveTo(1450,420,1390,560,1290,560);ctx.bezierCurveTo(1160,560,1190,690,1090,760);ctx.bezierCurveTo(1000,830,990,960,900,world.h);ctx.lineTo(820,world.h);ctx.bezierCurveTo(920,930,930,760,1020,690);ctx.bezierCurveTo(1110,620,1110,500,1220,470);ctx.bezierCurveTo(1330,440,1390,330,world.w,330);ctx.closePath();ctx.fill();
- ctx.strokeStyle='rgba(220,240,220,.45)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(1450,420);ctx.bezierCurveTo(1390,560,1290,560,1290,560);ctx.stroke();
- // trail
- ctx.strokeStyle='#b4a873';ctx.lineWidth=70;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(460,280);ctx.bezierCurveTo(520,430,720,510,820,680);ctx.bezierCurveTo(900,800,810,940,760,1250);ctx.stroke();ctx.strokeStyle='rgba(255,238,190,.12)';ctx.lineWidth=3;ctx.stroke();
- ctx.restore();
-}
-function tent(x,y){let p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#423e35';ctx.fillRect(-36,10,72,8);ctx.fillStyle='#cc8f62';ctx.beginPath();ctx.moveTo(-48,10);ctx.lineTo(-12,-48);ctx.lineTo(48,10);ctx.closePath();ctx.fill();ctx.fillStyle='#8f593f';ctx.beginPath();ctx.moveTo(-12,-48);ctx.lineTo(48,10);ctx.lineTo(8,10);ctx.closePath();ctx.fill();ctx.fillStyle='#e3c38c';ctx.beginPath();ctx.moveTo(-8,-37);ctx.lineTo(22,8);ctx.lineTo(-2,8);ctx.closePath();ctx.fill();ctx.restore()}
-function campfire(){let s=spots.camp,p=worldToScreen(s.x,s.y);ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#7a5037';ctx.fillRect(-22,-2,44,7);ctx.fillStyle='#f0a84d';ctx.beginPath();ctx.moveTo(-10,0);ctx.quadraticCurveTo(-18,-25,0,-38);ctx.quadraticCurveTo(18,-25,10,0);ctx.fill();ctx.fillStyle='#ffe184';ctx.beginPath();ctx.moveTo(-5,0);ctx.quadraticCurveTo(-7,-17,3,-25);ctx.quadraticCurveTo(10,-12,5,0);ctx.fill();ctx.restore()}
-function character(p,isPlayer=false){let q=worldToScreen(p.x,p.y);ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle='rgba(30,35,27,.22)';ctx.beginPath();ctx.ellipse(0,7,15,7,0,0,7);ctx.fill();let bob=isPlayer?Math.sin(player.anim)*2:0;ctx.translate(0,bob);ctx.strokeStyle='#4c3a2b';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-6,-3);ctx.lineTo(-9,10);ctx.moveTo(6,-3);ctx.lineTo(9,10);ctx.stroke();ctx.fillStyle=isPlayer?'#d1a27a':p.c;ctx.beginPath();ctx.arc(0,-20,10,0,7);ctx.fill();ctx.fillStyle=isPlayer?'#d56f4d':'#4e6753';ctx.fillRect(-13,-14,26,17);ctx.fillStyle=isPlayer?'#3e3b35':'#3b342d';ctx.beginPath();ctx.arc(0,-25,11,Math.PI,Math.PI*2);ctx.fill();ctx.restore();if(isPlayer){ctx.fillStyle='#fff';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('YOU',q.x,q.y-42)}}
-function draw(){
- let dx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0)+stick.x;let dy=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0)+stick.y;let l=Math.hypot(dx,dy);if(l>.1){dx/=l;dy/=l;let sp=player.run?5:3;player.x=Math.max(30,Math.min(world.w-30,player.x+dx*sp));player.y=Math.max(30,Math.min(world.h-30,player.y+dy*sp));player.anim+=.18;player.dir=Math.atan2(dy,dx)}
- // river collision: keep player on trails/camp (very soft)
- cam.x+=(Math.max(0,Math.min(world.w-W,player.x-W/2))-cam.x)*.08;cam.y+=(Math.max(0,Math.min(world.h-H,player.y-H/2))-cam.y)*.08;
- drawBackground();ctx.save();ctx.translate(-cam.x,-cam.y);
- tent(820,700);tent(780,735);campfire();
- // objects
- [[1320,650],[1380,580],[1100,690],[680,500],[380,380],[350,820],[620,930],[1050,1000],[1530,840],[1600,500],[500,600]].forEach((a,i)=>tree(a[0],a[1],.75+(i%3)*.15));
- [[620,410],[400,350],[500,770],[690,850],[1180,820],[1460,740],[1600,1050],[300,980],[910,390]].forEach(a=>isoRock(a[0],a[1],.8));
- // summit marker
- let sp=worldToScreen(500,290);ctx.fillStyle='#d6cda5';ctx.beginPath();ctx.moveTo(sp.x-60,sp.y+40);ctx.lineTo(sp.x-25,sp.y-30);ctx.lineTo(sp.x,sp.y+20);ctx.lineTo(sp.x+35,sp.y-50);ctx.lineTo(sp.x+80,sp.y+40);ctx.fill();ctx.fillStyle='#eef0db';ctx.beginPath();ctx.moveTo(sp.x-25,sp.y-30);ctx.lineTo(sp.x-10,sp.y-4);ctx.lineTo(sp.x+3,sp.y+5);ctx.lineTo(sp.x+35,sp.y-50);ctx.lineTo(sp.x+20,sp.y-28);ctx.fill();
- ctx.restore();
- friends.forEach((f,i)=>{f.x+=Math.sin(Date.now()/1800+i)*.08;f.y+=Math.cos(Date.now()/2200+i)*.05;character(f)});character(player,true);
- // particles
- particles=particles.filter(p=>p.life-->0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;let q=worldToScreen(p.x,p.y);ctx.globalAlpha=Math.min(1,p.life/30);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(q.x,q.y,3,0,7);ctx.fill();ctx.globalAlpha=1});
- let spot=nearSpot(),prompt=document.getElementById('prompt');if(spot){prompt.textContent='E  ·  '+({river:'Cast fishing line',cook:'Cook dinner',summit:'Take in the view',camp:'Sit by the fire'}[spot]);prompt.classList.add('prompt-on')}else prompt.classList.remove('prompt-on');
- requestAnimationFrame(draw)
-}
-addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e')interact()});
-draw();msg('Breathe in. The weekend is yours.');
-</script></body></html>
+</body></html>
